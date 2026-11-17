@@ -175,6 +175,8 @@ def figure(doc_id: str, figure_id: str) -> FileResponse:
 
 @app.get("/documents/{doc_id}/pdf")
 def source_pdf(doc_id: str) -> FileResponse:
+    if not _valid_id(doc_id):
+        raise HTTPException(404, "Unknown document id.")
     doc = get_store().documents.get(doc_id) or pipeline.load_artifact(doc_id, "document.json")
     if not doc:
         raise HTTPException(404, "Unknown document id.")
