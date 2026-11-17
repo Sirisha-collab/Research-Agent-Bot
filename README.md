@@ -12,29 +12,14 @@ PDF ──► PyMuPDF + rules ──► sections, figures ─┐
                      LangGraph "ask" ───────────► retrieve → grade → (retry) → answer
 ```
 
-## 1. Prerequisites
-
-| Thing | Why | Notes |
-| --- | --- | --- |
-| **Python 3.10 – 3.12** | everything | 3.13 not yet supported by some wheels. Check: `python --version` |
-| **VS Code** + Python extension | editing / running | Extension id: `ms-python.python` |
-| **Ghostscript** | Camelot's `lattice` mode (ruled tables) | Optional. Without it you still get `stream` tables |
-| **Groq API key** | the LLM | Free: https://console.groq.com/keys |
-
----
-
-## 2. Set up in VS Code (step by step)
+## 1. Set up in VS Code (step by step)
 
 **Step 1 — create a virtual environment**
 
 ```bash
-# Windows (PowerShell)
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 
-# macOS / Linux
-python3 -m venv .venv
-source .venv/bin/activate
 ```
 
 **Step 2 — install dependencies**
@@ -49,8 +34,6 @@ pip install -r requirements.txt
 ```bash
 # Windows
 copy .env.example .env
-# macOS / Linux
-cp .env.example .env
 ```
 
 **Step 4 — run it**
@@ -70,10 +53,10 @@ cd frontend
 npm run dev
 ```
 
-## 3. Screenshots
+## 2. Screenshots
 <img width="1412" height="557" alt="Screenshot 2026-10-01 171446" src="https://github.com/user-attachments/assets/a1977385-0f2b-4209-94a0-b871f32a470b" />
 
-## 4. What each file does
+## 3. What each file does
 
 ```
 research-assistant-bot/
