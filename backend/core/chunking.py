@@ -1,9 +1,3 @@
-"""Section-aware chunking.
-
-Chunks never cross a section boundary, and each one carries its section title in
-the embedded text, so a query like "what dataset did they use" lands on the Data
-section even when the sentence itself never says "dataset".
-"""
 from __future__ import annotations
 
 import re
@@ -14,7 +8,6 @@ from backend.config import CHUNK_OVERLAP_WORDS, CHUNK_WORDS
 from backend.ingestion.pdf_extract import ParsedPDF
 
 SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z(\[])")
-
 
 @dataclass
 class Chunk:
