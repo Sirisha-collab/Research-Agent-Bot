@@ -22,11 +22,9 @@ LATEX_ESCAPES = {
     "\\": r"\textbackslash{}",
 }
 
-def _escape(text: str) -> str:
-    text = (text or "").replace("\\", r"\textbackslash{}")
-    for char, repl in LATEX_ESCAPES.items():
-        text = text.replace(char, repl)
-    return re.sub(r"\s+", " ", text).strip()
+def _escape(text: str | None) -> str:
+    escaped = _LATEX_RE.sub(lambda m: _LATEX_SPECIALS[m.group(0)], text or "")
+    return " ".join(escaped.split())
 
 
 def _year(doc: dict[str, Any]) -> str:
